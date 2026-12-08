@@ -7,3 +7,4 @@ de las ramas o mensajes de los commits y actualiza
 automáticamente los tickets correspondientes.
 
 
+Prueba de automatización Jira TS-1
