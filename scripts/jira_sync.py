@@ -10,7 +10,7 @@ from requests.auth import HTTPBasicAuth
 # 1. Obtener datos de GitHub y Jira
 # ======================================
 
-jira_url = os.environ["JIRA_BASE_URL"].rstrip("/")
+jira_url = os.environ["https://pruebadierol.atlassian.net"]
 jira_email = os.environ["JIRA_EMAIL"]
 jira_token = os.environ["JIRA_API_TOKEN"]
 
@@ -58,9 +58,13 @@ headers = {
 
 
 def jira_request(method, endpoint, **kwargs):
+    url = f"{jira_url.rstrip('/')}/rest/api/3/{endpoint.lstrip('/')}"
+
+    print("Consultando Jira:", url)
+
     response = requests.request(
         method,
-        f"{jira_url}/rest/api/3/{endpoint}",
+        url,
         auth=auth,
         headers=headers,
         timeout=30,
