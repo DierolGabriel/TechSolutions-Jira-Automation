@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página sencilla de pruebas de Tech Solutions">
+  <title>Tech Solutions | Página de pruebas</title>
+  <style>
+    :root {
+      --blue: #1457a6;
+      --blue-dark: #103f79;
+      --blue-light: #eaf3ff;
+      --text: #172338;
+      --muted: #5b6678;
+      --green: #18a957;
+      --border: #dce5f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #f4f7fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .page {
+      width: min(100%, 1050px);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(23, 50, 86, .08);
+    }
+    header {
+      background: linear-gradient(120deg, var(--blue), #1769bd);
+      color: white;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .logo { font-size: 42px; line-height: 1; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 36px); }
+    .subtitle { margin: 6px 0 0; opacity: .9; }
+    .tag {
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      padding: 10px 16px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    main { padding: 54px 34px 42px; text-align: center; }
+    .check {
+      width: 92px; height: 92px; border-radius: 50%;
+      background: var(--green); color: white;
+      display: grid; place-items: center;
+      font-size: 55px; margin: 0 auto 22px;
+      box-shadow: 0 8px 20px rgba(24,169,87,.18);
+    }
+    h2 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 14px; }
+    .intro {
+      max-width: 720px; margin: 0 auto;
+      color: var(--muted); font-size: 18px; line-height: 1.65;
+    }
+    .info {
+      margin: 34px auto 26px; max-width: 760px;
+      padding: 22px; border-radius: 14px;
+      background: var(--blue-light); border: 1px solid #c9defb;
+    }
+    .info strong { display: block; color: var(--blue); font-size: 22px; margin-bottom: 7px; }
+    .info p { margin: 0; color: var(--blue-dark); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    button {
+      border: 0; border-radius: 10px; padding: 13px 20px;
+      background: var(--blue); color: white; font-size: 16px;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    button:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .secondary { background: #e9eef5; color: var(--text); }
+    .secondary:hover { background: #dce5f0; }
+    #message { min-height: 24px; margin: 18px 0 0; color: var(--green); font-weight: bold; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px; text-align: center; color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 650px) {
+      body { padding: 12px; }
+      header { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .tag { white-space: normal; }
+      main { padding: 42px 22px 34px; }
+      .intro { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⚙</div>
+        <div>
+          <h1>Tech Solutions</h1>
+          <p class="subtitle">Página de pruebas</p>
+        </div>
+      </div>
+      <div class="tag">Automatización · Jira · GitHub</div>
+    </header>
+
+    <main>
+      <div class="check" aria-hidden="true">✓</div>
+      <h2>¡Todo funciona!</h2>
+      <p class="intro">
+        Esta es una página web sencilla para comprobar que los archivos de tu
+        proyecto se muestran correctamente y que puedes publicarlos desde GitHub.
+      </p>
+
+      <section class="info">
+        <strong>🚀 Tech Solutions</strong>
+        <p>Automatización de procesos con Jira y GitHub</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="refreshButton">↻ Actualizar página</button>
+        <button type="button" class="secondary" id="testButton">Probar JavaScript</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>© <span id="year"></span> Tech Solutions · Página de demostración</footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("refreshButton").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    document.getElementById("testButton").addEventListener("click", () => {
+      document.getElementById("message").textContent =
+        "¡JavaScript está funcionando correctamente!";
+    });
+  </script>
+</body>
+</html>
